@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+        <p class="hero-subtitle">WELCOME TO WORLD HOTELS</p>
+
+        <h1>Find Your Perfect Stay</h1>
+
+        <p>
+            Discover comfortable hotels across the United Kingdom.
+            Book your next journey with ease.
+        </p>
+
+        <a href="/hotels" class="hero-button">
+            Explore Hotels
+        </a>
+    </div>
+
+</section>
+
+<section class="search-section">
+
+    <h2>Find Your Hotel</h2>
+
+    <form action="/hotels" method="GET" class="search-form">
+
+        <div>
+            <label>Destination</label>
+            <input type="text" name="city"
+                   placeholder="Enter a city">
+        </div>
+
+        <div>
+            <label>Check-in</label>
+            <input type="date" name="check_in" required>
+        </div>
+
+        <div>
+            <label>Check-out</label>
+            <input type="date" name="check_out" required>
+        </div>
+
+        <div>
+            <label>Guests</label>
+            <input type="number" name="guests"
+                   min="1" max="4" value="1" required>
+        </div>
+
+        <button type="submit">Search Hotels</button>
+
+    </form>
+
+</section>
+
+<section class="welcome-section">
+
+    <h2>Discover World Hotels</h2>
+
+    <p>
+        From busy city centres to peaceful destinations,
+        find a comfortable place for every journey.
+    </p>
+
+</section>
+
+{% endblock %}

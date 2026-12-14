@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Booking Receipt - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="booking-container">
+    <div class="booking-card">
+
+        <h1>Booking Receipt</h1>
+        <p>Thank you for choosing World Hotels!</p>
+
+        <hr>
+
+        <h2>Booking Information</h2>
+
+        <p><strong>Booking Reference:</strong> {{ booking.booking_reference }}</p>
+
+        <p><strong>Booking Status:</strong> {{ booking.booking_status }}</p>
+
+        <p><strong>Booking Date:</strong> {{ booking.booking_date }}</p>
+
+        <hr>
+
+        <h2>Stay Details</h2>
+
+        <p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+
+        <p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+
+        <p><strong>Guests:</strong> {{ booking.total_guests }}</p>
+
+        <p><strong>Rooms:</strong> {{ booking.number_of_rooms }}</p>
+
+        <p><strong>Number of Nights:</strong> {{ nights }}</p>
+
+        <hr>
+
+        <h2>Payment Details</h2>
+
+        <p><strong>Subtotal:</strong> £{{ booking.subtotal }}</p>
+
+        <p><strong>Discount:</strong> £{{ booking.discount_amount }}</p>
+
+        <h2>Total Paid: £{{ booking.total_price }}</h2>
+
+        <hr>
+
+        <button onclick="window.print()" class="register-button">
+            Print Receipt
+        </button>
+
+        <a href="{{ url_for('my_bookings') }}" class="register-button">
+            Back to My Bookings
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

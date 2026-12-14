@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmation - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="booking-container">
+
+    <div class="booking-card">
+
+        <h1>Review Your Booking</h1>
+
+        <p>Please check your booking details and price.</p>
+
+        <div class="booking-summary">
+
+            <h2>Hotel Details</h2>
+
+            <p><strong>Hotel:</strong> {{ hotel.hotel_name }}</p>
+            <p><strong>City:</strong> {{ hotel.city_name }}</p>
+
+            <h2>Stay Details</h2>
+
+            <p><strong>Check-in:</strong> {{ check_in }}</p>
+            <p><strong>Check-out:</strong> {{ check_out }}</p>
+            <p><strong>Room Type:</strong> {{ room_type }}</p>
+            <p><strong>Number of Rooms:</strong> {{ number_of_rooms }}</p>
+            <p><strong>Guests:</strong> {{ guests }}</p>
+            <p><strong>Number of Nights:</strong> {{ nights }}</p>
+
+            <hr>
+
+            <h2>Price Breakdown</h2>
+
+            <p>
+                <strong>Subtotal:</strong>
+                £{{ "%.2f"|format(subtotal) }}
+            </p>
+
+            <p>
+                <strong>Discount:</strong>
+                £{{ "%.2f"|format(discount) }}
+            </p>
+
+            <h2 class="total-price">
+                Total: £{{ "%.2f"|format(total_price) }}
+            </h2>
+
+        </div>
+
+        <form method="POST" action="{{ url_for('confirm_booking') }}">
+
+            <input type="hidden" name="hotel_id" value="{{ hotel.hotel_id }}">
+            <input type="hidden" name="check_in" value="{{ check_in }}">
+            <input type="hidden" name="check_out" value="{{ check_out }}">
+            <input type="hidden" name="room_type_id" value="{{ room_type_id }}">
+            <input type="hidden" name="number_of_rooms" value="{{ number_of_rooms }}">
+            <input type="hidden" name="guests" value="{{ guests }}">
+
+            <button type="submit" class="register-button">
+                Confirm Booking
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

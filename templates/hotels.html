@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}Our Hotels | World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="hotels-heading">
+    <h1>Explore Our Hotels</h1>
+    <p>Discover comfortable stays across the United Kingdom.</p>
+</section>
+
+<section class="hotel-search">
+
+    <form action="/hotels" method="GET">
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Search by city..."
+            value="{{ search_city }}"
+        >
+
+        <button type="submit">Search</button>
+
+        <a href="/hotels">Show All Hotels</a>
+
+    </form>
+
+</section>
+
+<section class="hotels-container">
+
+    {% for hotel in hotels %}
+
+    {% set image_filename = 'default.jpg' %}
+
+    {% if 'Royal Palace Hotel' in hotel.hotel_name %}
+        {% set image_filename = 'Royalpalacehotel.jpg' %}
+    {% elif hotel.city_name == 'Aberdeen' %}
+        {% set image_filename = 'Aberdeen.jpeg' %}
+    {% elif hotel.city_name == 'Belfast' %}
+        {% set image_filename = 'belfast.jpeg' %}
+    {% elif hotel.city_name == 'Birmingham' %}
+        {% set image_filename = 'Birmingham.jpg' %}
+    {% elif hotel.city_name == 'Bournemouth' %}
+        {% set image_filename = 'Bournemouth.jpg' %}
+    {% elif hotel.city_name == 'Bristol' %}
+        {% set image_filename = 'bristol.jpg' %}
+    {% elif hotel.city_name == 'Cardiff' %}
+        {% set image_filename = 'Cardiff.jpeg' %}
+    {% elif hotel.city_name == 'Swansea' %}
+        {% set image_filename = 'dwansea.jpg' %}
+    {% elif hotel.city_name == 'Edinburgh' %}
+        {% set image_filename = 'Edinburgh.jpg' %}
+    {% elif hotel.city_name == 'Glasgow' %}
+        {% set image_filename = 'glasgow.jpg' %}
+    {% elif hotel.city_name == 'Kent' %}
+        {% set image_filename = 'kent.jpg' %}
+    {% elif hotel.city_name == 'London' %}
+        {% set image_filename = 'london.jpg' %}
+    {% elif hotel.city_name == 'Manchester' %}
+        {% set image_filename = 'manchester.jpg' %}
+    {% elif hotel.city_name == 'Newcastle' or hotel.city_name == 'New Castle' %}
+        {% set image_filename = 'Newcastle.jpg' %}
+    {% elif hotel.city_name == 'Norwich' %}
+        {% set image_filename = 'Norwich.jpg' %}
+    {% elif hotel.city_name == 'Nottingham' %}
+        {% set image_filename = 'Nottingham.jpg' %}
+    {% elif hotel.city_name == 'Oxford' %}
+        {% set image_filename = 'oxford.jpg' %}
+    {% elif hotel.city_name == 'Plymouth' %}
+        {% set image_filename = 'plymouth.jpg' %}
+    {% endif %}
+
+    <div class="hotel-card">
+
+        <div class="hotel-image">
+
+            <img
+                src="{{ url_for('static', filename='images/' ~ image_filename) }}"
+                alt="{{ hotel.hotel_name }}"
+            >
+
+        </div>
+
+        <div class="hotel-info">
+
+            <h2>{{ hotel.hotel_name }}</h2>
+
+            <p>{{ hotel.city_name }}</p>
+
+            <p>{{ hotel.address }}</p>
+
+            <p>{{ hotel.description }}</p>
+
+            <div class="hotel-prices">
+
+                <p>Peak: £{{ "%.2f"|format(hotel.peak_price or 0) }}</p>
+
+                <p>Off-Peak: £{{ "%.2f"|format(hotel.off_peak_price or 0) }}</p>
+
+            </div>
+
+            <a
+                href="{{ url_for('hotel_details', hotel_id=hotel.hotel_id) }}"
+                class="view-button"
+            >
+                View Hotel
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p>No hotels available.</p>
+
+    {% endfor %}
+
+</section>
+
+
+{% endblock %}

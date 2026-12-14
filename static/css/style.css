@@ -1,0 +1,1088 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #172b4d;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+.nav-links a:hover {
+    color: #e8c98b;
+}
+
+main {
+    min-height: 75vh;
+}
+
+footer {
+    background: #172b4d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Homepage Hero */
+
+.hero {
+    min-height: 480px;
+    background: linear-gradient(
+        rgba(15, 30, 55, 0.75),
+        rgba(15, 30, 55, 0.75)
+    ),
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-subtitle {
+    color: #e8c98b;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero-content > p:not(.hero-subtitle) {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.hero-button,
+.search-form button {
+    background: #c49b55;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.search-section {
+    background: white;
+    padding: 40px 7%;
+    text-align: center;
+}
+
+.search-section h2 {
+    margin-bottom: 25px;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.search-form div {
+    text-align: left;
+}
+
+.search-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.search-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.welcome-section {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.welcome-section h2 {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 900px) {
+    .search-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        margin: 0 6px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+/* Hotels Page */
+
+.hotels-heading {
+    text-align: center;
+    padding: 55px 20px;
+    background: #172b4d;
+    color: white;
+}
+
+.hotels-heading h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.hotels-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 50px 7%;
+}
+
+.hotel-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.hotel-image {
+    height: 180px;
+    background: linear-gradient(135deg, #172b4d, #526b8b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e8c98b;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.hotel-info {
+    padding: 22px;
+}
+
+.hotel-info h2 {
+    margin-bottom: 12px;
+    color: #172b4d;
+}
+
+.hotel-info p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.hotel-prices {
+    margin: 18px 0;
+    color: #172b4d;
+    font-weight: bold;
+}
+
+.hotel-info button {
+    background: #c49b55;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .hotels-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hotels-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Hotel Search Section */
+
+.hotel-search {
+    padding: 25px 7%;
+    text-align: center;
+    background: white;
+}
+
+.hotel-search input {
+    width: 300px;
+    max-width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.hotel-search button {
+    padding: 13px 22px;
+    background: #c49b55;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.hotel-search a {
+    margin-left: 15px;
+    color: #172b4d;
+}
+
+
+/* Hotel Details Page */
+
+.details-heading {
+    background: #172b4d;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.details-heading h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.details-heading p:first-child {
+    color: #e8c98b;
+    letter-spacing: 3px;
+}
+
+.details-container {
+    padding: 45px 8%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.details-container h2 {
+    color: #172b4d;
+    margin-bottom: 18px;
+}
+
+.hotel-description,
+.details-prices,
+.room-section,
+.features-section {
+    margin-bottom: 35px;
+}
+
+.hotel-description p,
+.details-prices p {
+    line-height: 1.8;
+}
+
+.room-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.room-card h3 {
+    color: #172b4d;
+    margin-bottom: 12px;
+}
+
+.room-card p {
+    margin: 8px 0;
+}
+
+.feature-tag {
+    display: inline-block;
+    background: #e8c98b;
+    color: #172b4d;
+    padding: 10px 15px;
+    border-radius: 20px;
+    margin: 5px;
+}
+
+.view-button,
+.back-button {
+    display: inline-block;
+    background: #c49b55;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.back-button {
+    margin-top: 20px;
+}
+
+
+/* Registration Page */
+
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    min-height: 70vh;
+}
+
+.register-card {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.register-card h1 {
+    text-align: center;
+    color: #172b4d;
+    margin-bottom: 10px;
+}
+
+.register-card > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.register-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.register-card label {
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #172b4d;
+}
+
+.register-card input {
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.register-button {
+    background: #172b4d;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.register-button:hover {
+    background: #c49b55;
+}
+
+.register-card .login-link {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.login-link a {
+    color: #c49b55;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.error-message {
+    color: #b42318 !important;
+    background: #fee4e2;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.success-message {
+    color: #067647 !important;
+    background: #d1fadf;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+
+/* My Bookings Layout Fix */
+
+.bookings-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.booking-card {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.booking-card h2 {
+    overflow-wrap: anywhere;
+    margin-bottom: 20px;
+}
+
+.booking-details p {
+    margin: 12px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.booking-actions {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeee;
+}
+
+.booking-actions .register-button {
+    display: inline-block;
+    position: static;
+    float: none;
+    white-space: nowrap;
+    text-align: center;
+    padding: 12px 22px;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .bookings-list {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-card {
+        padding: 18px;
+    }
+}
+
+/* Cancel Booking Button */
+
+.booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeee;
+}
+
+.booking-actions form {
+    margin: 0;
+}
+
+.cancel-button {
+    background-color: #a54b54;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cancel-button:hover {
+    background-color: #853943;
+}
+
+/* =====================================
+   WORLD HOTELS - BOOKING PAGE
+===================================== */
+
+.wh-booking-page {
+    background: #F4F1EA;
+    padding: 65px 7%;
+    min-height: 100vh;
+}
+
+.wh-booking-heading {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+}
+
+.wh-booking-tag {
+    color: #A54B54;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.wh-booking-heading h1 {
+    color: #182B49;
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.wh-booking-heading p {
+    color: #777;
+    font-size: 15px;
+}
+
+.wh-booking-layout {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.wh-booking-form-card {
+    background: #fff;
+    padding: 38px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(24, 43, 73, 0.07);
+}
+
+.wh-form-intro {
+    margin-bottom: 32px;
+}
+
+.wh-form-intro h2 {
+    color: #182B49;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.wh-form-intro p {
+    color: #888;
+    font-size: 14px;
+}
+
+.wh-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.wh-section-heading > span {
+    background: #F5E9E7;
+    color: #A54B54;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.wh-section-heading h3 {
+    color: #182B49;
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.wh-section-heading p {
+    color: #999;
+    font-size: 12px;
+    margin: 0;
+}
+
+.wh-form-section {
+    margin-bottom: 25px;
+}
+
+.wh-form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.wh-form-group label {
+    color: #263751;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.wh-form-group input,
+.wh-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid #E2E2E2;
+    border-radius: 7px;
+    background: #FCFCFB;
+    color: #263751;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.wh-form-group input:focus,
+.wh-form-group select:focus {
+    border-color: #A54B54;
+    box-shadow: 0 0 0 3px rgba(165, 75, 84, 0.10);
+}
+
+.wh-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.wh-form-divider {
+    height: 1px;
+    background: #EEEEEE;
+    margin: 28px 0;
+}
+
+.wh-continue-button {
+    width: 100%;
+    height: 53px;
+    background: #182B49;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 8px;
+}
+
+.wh-continue-button:hover {
+    background: #A54B54;
+    transform: translateY(-2px);
+}
+
+.wh-continue-button span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+.wh-secure-note {
+    color: #999;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.wh-booking-error {
+    background: #FCEBEC;
+    color: #A52A35;
+    border-radius: 7px;
+    padding: 13px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.wh-booking-sidebar {
+    background: #182B49;
+    color: white;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.wh-sidebar-image {
+    min-height: 230px;
+    background:
+        linear-gradient(rgba(24, 43, 73, 0.12), rgba(24, 43, 73, 0.12)),
+        url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.wh-sidebar-content {
+    padding: 30px;
+}
+
+.wh-sidebar-content > span {
+    color: #E8CA91;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.wh-sidebar-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    line-height: 1.35;
+    margin: 13px 0;
+}
+
+.wh-sidebar-content > p {
+    color: #D0D7E1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.wh-sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.18);
+    margin: 25px 0;
+}
+
+.wh-sidebar-feature {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.wh-sidebar-feature > span {
+    color: #E8CA91;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wh-sidebar-feature strong {
+    font-size: 13px;
+}
+
+.wh-sidebar-feature p {
+    color: #BFC9D6;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 850px) {
+    .wh-booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .wh-booking-sidebar {
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 550px) {
+    .wh-booking-page {
+        padding: 35px 16px;
+    }
+
+    .wh-booking-heading h1 {
+        font-size: 32px;
+    }
+
+    .wh-booking-form-card {
+        padding: 22px 17px;
+    }
+
+    .wh-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .wh-sidebar-content {
+        padding: 23px;
+    }
+}
+
+/* =====================================
+   ADMIN DASHBOARD
+===================================== */
+
+.admin-container {
+    background: #F4F1EA;
+    min-height: 100vh;
+    padding: 55px 5%;
+}
+
+.admin-heading {
+    margin-bottom: 30px;
+}
+
+.admin-heading span {
+    color: #A54B54;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.admin-heading h1 {
+    color: #182B49;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.admin-heading p {
+    color: #777;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.admin-stat-card h2 {
+    color: #182B49;
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.admin-stat-card p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-bookings-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.admin-bookings-card h2 {
+    color: #182B49;
+    margin-top: 0;
+}
+
+.admin-bookings-card > p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.admin-table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.admin-table th {
+    background: #182B49;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.admin-table td {
+    padding: 14px;
+    border-bottom: 1px solid #EEEEEE;
+    color: #555;
+}
+
+.admin-table tr:hover {
+    background: #FAF8F4;
+}
+
+.admin-status {
+    color: #A54B54;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.admin-empty {
+    padding: 35px;
+    text-align: center;
+    color: #888;
+}
+
+@media (max-width: 800px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-container {
+        padding: 30px 16px;
+    }
+}
+
+@media (max-width: 450px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-view-button {
+    display: inline-block;
+    padding: 9px 15px;
+    background-color: #182B49;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.admin-view-button:hover {
+    background-color: #A54B54;
+    color: white;
+}
+
+.admin-room-detail {
+    background: #F4F1EA;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.admin-room-detail h3 {
+    color: #182B49;
+    margin-bottom: 12px;
+}
+
+.admin-bookings-card hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 25px 0;
+}
+
+.admin-bookings-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-bookings-card form label {
+    font-weight: 600;
+    color: #182B49;
+}
+
+.admin-bookings-card form input,
+.admin-bookings-card form select,
+.admin-bookings-card form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.admin-bookings-card form input:focus,
+.admin-bookings-card form select:focus,
+.admin-bookings-card form textarea:focus {
+    outline: 2px solid #A54B54;
+    border-color: #A54B54;
+}
+
+/* ADMIN HOTEL MANAGEMENT */
+
+.admin-bookings-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-bookings-card form label {
+    font-weight: 600;
+    color: #182B49;
+}
+
+.admin-bookings-card form input,
+.admin-bookings-card form select,
+.admin-bookings-card form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.admin-bookings-card form input:focus,
+.admin-bookings-card form select:focus,
+.admin-bookings-card form textarea:focus {
+    outline: 2px solid #A54B54;
+    border-color: #A54B54;
+}
+
+.admin-bookings-card td form {
+    margin-top: 8px;
+}
+
+.admin-bookings-card td form button {
+    cursor: pointer;
+}
+
+.hotel-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.hotel-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

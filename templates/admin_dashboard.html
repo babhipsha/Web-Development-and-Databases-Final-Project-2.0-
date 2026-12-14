@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="admin-container">
+
+    <!-- Dashboard Heading -->
+    <div class="admin-heading">
+
+        <span>WORLD HOTELS MANAGEMENT</span>
+
+        <h1>Admin Dashboard</h1>
+
+        <p>Manage customers, hotels and monitor reservations.</p>
+
+        <!-- Admin Management Buttons -->
+        <div class="admin-actions">
+
+            <a href="{{ url_for('admin_manage_hotels') }}"
+               class="admin-view-button">
+                Manage Hotels
+            </a>
+
+            <a href="{{ url_for('admin_add_hotel') }}"
+               class="admin-view-button">
+                + Add New Hotel
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Dashboard Statistics -->
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <h2>{{ total_bookings }}</h2>
+            <p>Total Bookings</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h2>{{ confirmed }}</h2>
+            <p>Confirmed</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h2>{{ cancelled }}</h2>
+            <p>Cancelled</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h2>{{ completed }}</h2>
+            <p>Completed</p>
+        </div>
+
+    </div>
+
+
+    <!-- Customer Bookings -->
+    <div class="admin-bookings-card">
+
+        <h2>Customer Bookings</h2>
+
+        <p>View all reservations made by registered customers.</p>
+
+        {% if bookings %}
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Booking Reference</th>
+                        <th>Hotel</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Guests</th>
+                        <th>Rooms</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in bookings %}
+
+                    <tr>
+
+                        <td>{{ booking.full_name }}</td>
+
+                        <td>{{ booking.email }}</td>
+
+                        <td>{{ booking.booking_reference }}</td>
+
+                        <td>
+                            {{ booking.hotel_details or 'Hotel unavailable' }}
+                        </td>
+
+                        <td>{{ booking.check_in }}</td>
+
+                        <td>{{ booking.check_out }}</td>
+
+                        <td>{{ booking.total_guests }}</td>
+
+                        <td>{{ booking.number_of_rooms }}</td>
+
+                        <td>£{{ booking.total_price }}</td>
+
+                        <td>
+                            <span class="admin-status">
+                                {{ booking.booking_status }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <a href="{{ url_for(
+                                'admin_booking_details',
+                                booking_id=booking.booking_id
+                            ) }}"
+                               class="admin-view-button">
+                                View Details
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="admin-empty">
+
+            <h3>No bookings yet</h3>
+
+            <p>Customer reservations will appear here.</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

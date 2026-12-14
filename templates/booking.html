@@ -1,0 +1,190 @@
+
+{% extends "base.html" %}
+
+{% block title %}Book Your Stay - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="wh-booking-page">
+
+    <div class="wh-booking-heading">
+        <span class="wh-booking-tag">WORLD HOTELS</span>
+        <h1>Find your perfect stay.</h1>
+        <p>Plan your next getaway. Choose your destination and let us take care of the rest.</p>
+    </div>
+
+    <div class="wh-booking-layout">
+
+        <div class="wh-booking-form-card">
+
+            <div class="wh-form-intro">
+                <h2>Book Your Stay</h2>
+                <p>Complete the details below to reserve your room.</p>
+            </div>
+
+            {% if error %}
+                <div class="wh-booking-error">{{ error }}</div>
+            {% endif %}
+
+            <form action="/booking" method="POST">
+
+                <div class="wh-form-section">
+                    <div class="wh-section-heading">
+                        <span>01</span>
+                        <div>
+                            <h3>Your destination</h3>
+                            <p>Where would you like to stay?</p>
+                        </div>
+                    </div>
+
+                    <div class="wh-form-group">
+                        <label for="city">Select City</label>
+                        <select id="city" name="city_id" required>
+                            <option value="">Choose a city</option>
+                            {% for city in cities %}
+                                <option value="{{ city.city_id }}">
+                                    {{ city.city_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="wh-form-group">
+                        <label for="hotel">Select Hotel</label>
+                        <select id="hotel" name="hotel_id" required>
+                            <option value="">Choose a hotel</option>
+                            {% for hotel in hotels %}
+                                <option value="{{ hotel.hotel_id }}">
+                                    {{ hotel.hotel_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="wh-form-divider"></div>
+
+                <div class="wh-form-section">
+                    <div class="wh-section-heading">
+                        <span>02</span>
+                        <div>
+                            <h3>Your stay dates</h3>
+                            <p>When are you planning to visit?</p>
+                        </div>
+                    </div>
+
+                    <div class="wh-form-grid">
+                        <div class="wh-form-group">
+                            <label for="check_in">Check-in Date</label>
+                            <input type="date" id="check_in" name="check_in" required>
+                        </div>
+
+                        <div class="wh-form-group">
+                            <label for="check_out">Check-out Date</label>
+                            <input type="date" id="check_out" name="check_out" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wh-form-divider"></div>
+
+                <div class="wh-form-section">
+                    <div class="wh-section-heading">
+                        <span>03</span>
+                        <div>
+                            <h3>Room and guests</h3>
+                            <p>Choose the room that suits your needs.</p>
+                        </div>
+                    </div>
+
+                    <div class="wh-form-group">
+                        <label for="room_type">Room Type</label>
+                        <select id="room_type" name="room_type_id" required>
+                            <option value="">Choose room type</option>
+                            {% for room in room_types %}
+                                <option value="{{ room.room_type_id }}">
+                                    {{ room.type_name }} (Maximum {{ room.max_guests }} guests)
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="wh-form-grid">
+                        <div class="wh-form-group">
+                            <label for="number_of_rooms">Number of Rooms</label>
+                            <input
+                                type="number"
+                                id="number_of_rooms"
+                                name="number_of_rooms"
+                                min="1"
+                                max="10"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="wh-form-group">
+                            <label for="guests">Number of Guests</label>
+                            <input
+                                type="number"
+                                id="guests"
+                                name="guests"
+                                min="1"
+                                max="4"
+                                value="1"
+                                required
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="wh-continue-button">
+                    Continue Booking <span>→</span>
+                </button>
+
+                <p class="wh-secure-note">Your booking details are handled securely.</p>
+
+            </form>
+        </div>
+
+        <aside class="wh-booking-sidebar">
+            <div class="wh-sidebar-image"></div>
+
+            <div class="wh-sidebar-content">
+                <span>THE WORLD IS WAITING</span>
+                <h2>Make your next stay unforgettable.</h2>
+                <p>From relaxing escapes to exciting city breaks, discover a comfortable place to call home during your travels.</p>
+
+                <div class="wh-sidebar-divider"></div>
+
+                <div class="wh-sidebar-feature">
+                    <span>01</span>
+                    <div>
+                        <strong>Choose your destination</strong>
+                        <p>Explore our available UK locations.</p>
+                    </div>
+                </div>
+
+                <div class="wh-sidebar-feature">
+                    <span>02</span>
+                    <div>
+                        <strong>Find your room</strong>
+                        <p>Select the room that works for you.</p>
+                    </div>
+                </div>
+
+                <div class="wh-sidebar-feature">
+                    <span>03</span>
+                    <div>
+                        <strong>Confirm your booking</strong>
+                        <p>Get ready for your next stay.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

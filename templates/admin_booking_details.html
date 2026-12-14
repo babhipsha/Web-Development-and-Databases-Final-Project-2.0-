@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}Booking Details - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="admin-container">
+
+    <div class="admin-heading">
+        <span>WORLD HOTELS MANAGEMENT</span>
+        <h1>Booking Details</h1>
+        <p>Complete information about this customer reservation.</p>
+    </div>
+
+    <div class="admin-bookings-card">
+
+        <h2>Customer Information</h2>
+
+        <p><strong>Name:</strong> {{ booking.full_name }}</p>
+        <p><strong>Email:</strong> {{ booking.email }}</p>
+
+        <hr>
+
+        <h2>Booking Information</h2>
+
+        <p><strong>Booking Reference:</strong> {{ booking.booking_reference }}</p>
+        <p><strong>Booking Date:</strong> {{ booking.booking_date }}</p>
+        <p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+        <p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+        <p><strong>Total Guests:</strong> {{ booking.total_guests }}</p>
+        <p><strong>Number of Rooms:</strong> {{ booking.number_of_rooms }}</p>
+        <p><strong>Status:</strong> {{ booking.booking_status }}</p>
+
+        <hr>
+
+        <h2>Hotel and Room Information</h2>
+
+        {% for room in booking_rooms %}
+
+            <div class="admin-room-detail">
+
+                <h3>{{ room.hotel_name }}</h3>
+
+                <p><strong>City:</strong> {{ room.city_name }}</p>
+                <p><strong>Address:</strong> {{ room.address }}</p>
+                <p><strong>Room Number:</strong> {{ room.room_number }}</p>
+                <p><strong>Room Type:</strong> {{ room.type_name }}</p>
+                <p><strong>Guests in Room:</strong> {{ room.guests }}</p>
+                <p><strong>Nightly Rate:</strong> £{{ room.nightly_rate }}</p>
+
+            </div>
+
+        {% else %}
+
+            <p>No room information available.</p>
+
+        {% endfor %}
+
+        <hr>
+
+        <h2>Price Information</h2>
+
+        <p><strong>Subtotal:</strong> £{{ booking.subtotal }}</p>
+        <p><strong>Discount:</strong> £{{ booking.discount_amount }}</p>
+        <p><strong>Total Price:</strong> £{{ booking.total_price }}</p>
+        <p><strong>Currency:</strong> {{ booking.currency_code }}</p>
+
+        <hr>
+
+        <h2>Payment Information</h2>
+
+        {% for payment in payments %}
+
+            <div class="admin-room-detail">
+
+                <p><strong>Amount:</strong> £{{ payment.amount }}</p>
+                <p><strong>Payment Method:</strong> {{ payment.payment_method }}</p>
+                <p><strong>Payment Status:</strong> {{ payment.payment_status }}</p>
+                <p><strong>Payment Date:</strong> {{ payment.payment_date }}</p>
+
+            </div>
+
+        {% else %}
+
+            <p>No payment information available.</p>
+
+        {% endfor %}
+
+        <hr>
+
+        <h2>Cancellation Information</h2>
+
+        {% if cancellation %}
+
+            <p><strong>Cancellation Date:</strong> {{ cancellation.cancellation_date }}</p>
+            <p><strong>Cancellation Charge:</strong> £{{ cancellation.cancellation_charge }}</p>
+            <p><strong>Refund Amount:</strong> £{{ cancellation.refund_amount }}</p>
+            <p><strong>Reason:</strong> {{ cancellation.cancellation_reason }}</p>
+
+        {% else %}
+
+            <p>This booking has not been cancelled.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="admin-view-button">
+            Back to Admin Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Hotel - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="admin-container">
+
+    <div class="admin-heading">
+        <span>WORLD HOTELS MANAGEMENT</span>
+        <h1>Edit Hotel</h1>
+        <p>Update the information for this hotel.</p>
+    </div>
+
+    <div class="admin-bookings-card">
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Hotel Name</label>
+
+            <input
+                type="text"
+                name="hotel_name"
+                value="{{ hotel.hotel_name }}"
+                required
+            >
+
+            <label>City</label>
+
+            <select name="city_id" required>
+
+                {% for city in cities %}
+
+                    <option
+                        value="{{ city.city_id }}"
+                        {% if city.city_id == hotel.city_id %}selected{% endif %}
+                    >
+                        {{ city.city_name }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label>Hotel Address</label>
+
+            <input
+                type="text"
+                name="address"
+                value="{{ hotel.address }}"
+                required
+            >
+
+            <label>Description</label>
+
+            <textarea name="description" rows="5">{{ hotel.description or '' }}</textarea>
+
+            <button type="submit" class="admin-view-button">
+                Save Changes
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="{{ url_for('admin_manage_hotels') }}">
+            Back to Manage Hotels
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

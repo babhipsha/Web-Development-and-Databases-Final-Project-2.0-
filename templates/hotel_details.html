@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ hotel.hotel_name }} | World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="details-heading">
+
+    <p>WORLD HOTELS</p>
+
+    <h1>{{ hotel.hotel_name }}</h1>
+
+    <p>{{ hotel.address }}</p>
+
+</section>
+
+<section class="details-container">
+
+    <div class="hotel-description">
+
+        <h2>About This Hotel</h2>
+
+        <p>{{ hotel.description }}</p>
+
+        <p><strong>Location:</strong> {{ hotel.city_name }}</p>
+
+    </div>
+
+    <div class="details-prices">
+
+        <h2>Hotel Prices</h2>
+
+        <p>Peak Season: £{{ "%.2f"|format(hotel.peak_price) }}</p>
+
+        <p>Off-Peak Season: £{{ "%.2f"|format(hotel.off_peak_price) }}</p>
+
+    </div>
+
+    <div class="room-section">
+
+        <h2>Available Room Types</h2>
+
+        {% for room in room_types %}
+
+        <div class="room-card">
+
+            <h3>{{ room.type_name }} Room</h3>
+
+            <p>Maximum Guests: {{ room.max_guests }}</p>
+
+            <p>Total Rooms: {{ room.total_rooms }}</p>
+
+            <p>Price Multiplier: {{ room.price_multiplier }}x</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="features-section">
+
+        <h2>Hotel Facilities</h2>
+
+        {% for feature in features %}
+
+            <span class="feature-tag">
+                {{ feature.feature_name }}
+            </span>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="/hotels" class="back-button">Back to Hotels</a>
+
+</section>
+
+{% endblock %}
